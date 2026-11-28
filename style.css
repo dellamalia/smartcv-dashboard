@@ -1,0 +1,267 @@
+/* ============================================================
+   SmartCV – HR Candidate Screening Dashboard
+   style.css – Custom styles to complement Tailwind CSS
+   ============================================================ */
+
+/* ---- Base & Scrollbar ---- */
+:root {
+  --color-primary: #1E40AF;
+  --color-primary-dark: #1e3a8a;
+  --color-teal: #0D9488;
+  --color-teal-dark: #0f766e;
+  --color-surface: #F8FAFC;
+  --color-border: #E2E8F0;
+  --transition-speed: 180ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---- KPI Cards hover effect ---- */
+.kpi-card {
+  transition: transform var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.08);
+}
+
+/* ---- Form input base style (used in Quick Screening form) ---- */
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: #fff;
+  transition: border-color var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+  outline: none;
+}
+.form-input::placeholder {
+  color: #94a3b8;
+}
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+}
+.form-input.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* ---- Candidate table rows ---- */
+#candidate-table-body tr {
+  transition: background-color var(--transition-speed) ease;
+}
+#candidate-table-body tr:hover {
+  background-color: #f8fafc;
+}
+
+/* ---- Status badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.badge-qualified {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.badge-potential {
+  background-color: #fef9c3;
+  color: #713f12;
+}
+.badge-not-qualified {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* ATS score progress bar inside table */
+.ats-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ats-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  min-width: 48px;
+}
+.ats-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.ats-bar-fill.qualified  { background-color: var(--color-teal); }
+.ats-bar-fill.potential  { background-color: #f59e0b; }
+.ats-bar-fill.not-qualified { background-color: #ef4444; }
+
+/* ---- Detail button ---- */
+.btn-detail {
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease,
+              color var(--transition-speed) ease;
+}
+.btn-detail:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ---- Modal overlay animation ---- */
+#modal-overlay {
+  animation: fadeIn 0.18s ease;
+}
+#modal-overlay.hidden {
+  display: none !important;
+}
+#modal-overlay:not(.hidden) {
+  display: flex !important;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+#modal-overlay > div {
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Skill tags (inside modal & table) ---- */
+.skill-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  background-color: #eff6ff;
+  color: var(--color-primary);
+  border: 1px solid #bfdbfe;
+}
+
+/* ---- Chart containers: ensure correct sizing ---- */
+#chart-doughnut { max-height: 230px; }
+#chart-bar      { max-height: 230px; }
+#chart-scatter  { max-height: 230px; }
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 640px) {
+  .ats-bar-wrap { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+
+/* ---- Pulse animation for live dot ---- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.animate-pulse {
+  animation: pulse 1.8s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+
+/* ---- Score preview color states ---- */
+#preview-score.score-qualified    { color: var(--color-teal); }
+#preview-score.score-potential    { color: #d97706; }
+#preview-score.score-not-qualified { color: #dc2626; }
+
+/* ---- Top 3 Recommended Candidates panel ---- */
+
+/* Rank medal colours */
+.top-card-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.top-card-rank.rank-1 {
+  background-color: #fef9c3; /* yellow-100 */
+  color: #92400e;            /* amber-800  */
+  border: 2px solid #fcd34d; /* amber-300  */
+}
+.top-card-rank.rank-2 {
+  background-color: #f1f5f9; /* slate-100  */
+  color: #475569;            /* slate-600  */
+  border: 2px solid #cbd5e1; /* slate-300  */
+}
+.top-card-rank.rank-3 {
+  background-color: #fff7ed; /* orange-50  */
+  color: #9a3412;            /* orange-800 */
+  border: 2px solid #fed7aa; /* orange-200 */
+}
+
+/* Card wrapper */
+.top-candidate-card {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fff;
+  transition: transform var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+  cursor: pointer;
+}
+.top-candidate-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.10);
+}
+
+/* ATS score ring displayed inside card */
+.top-card-score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.top-card-score.qualified    { color: var(--color-teal); }
+.top-card-score.potential    { color: #d97706; }
+.top-card-score.not-qualified{ color: #dc2626; }
+
+/* Rank-1 card subtle left accent border */
+.top-candidate-card.rank-first {
+  border-left: 3px solid #fbbf24; /* amber-400 */
+}
